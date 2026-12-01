@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battlegrounds Duos Prep</title>
+    <meta name="description" content="Hearthstone Battlegrounds Season 15 Duos prep: pick the lobby's tribes to rank heroes and comps, and browse every card.">
+    <meta name="theme-color" content="#1D1814">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bg.css?v=1">
+</head>
+
+<body class="dark-mode">
+    <script>
+        // Open in the theme chosen on the main site
+        try { if (localStorage.getItem('darkMode') === 'false') document.body.classList.remove('dark-mode'); } catch (e) {}
+    </script>
+
+    <header class="top">
+        <div class="top-row">
+            <a class="back" href="../index.html">&larr; Andrew Simon</a>
+            <button id="theme" class="ghost" type="button" aria-label="Switch theme">Theme</button>
+        </div>
+        <h1>Battlegrounds Duos Prep</h1>
+        <p class="lede">Season 15. Tap the tribes in your lobby (or the ones you know are out) and the heroes and comps re-rank for that lobby.</p>
+    </header>
+
+    <main>
+        <section class="panel" aria-labelledby="lobby-h">
+            <div class="panel-head">
+                <h2 id="lobby-h">Lobby tribes</h2>
+                <button id="reset" class="ghost" type="button">Clear</button>
+            </div>
+            <p class="hint">Each tap cycles: <span class="tag in">In lobby</span> → <span class="tag out">Not in lobby</span> → unknown. A lobby has 5 tribes; once you mark 5 in, the rest count as out.</p>
+            <div id="tribes" class="tribes" role="group" aria-label="Lobby tribes"></div>
+            <p id="lobby-summary" class="summary" aria-live="polite"></p>
+        </section>
+
+        <nav class="tabs" role="tablist" aria-label="Views">
+            <button role="tab" id="tab-heroes" aria-controls="view-heroes" aria-selected="true">Heroes</button>
+            <button role="tab" id="tab-comps" aria-controls="view-comps" aria-selected="false">Comps</button>
+            <button role="tab" id="tab-cards" aria-controls="view-cards" aria-selected="false">Cards</button>
+        </nav>
+
+        <section id="view-heroes" role="tabpanel" aria-labelledby="tab-heroes" class="view">
+            <div class="controls">
+                <input id="hero-q" type="search" placeholder="Find a hero" aria-label="Find a hero">
+                <span class="dim">Duos places teams 1st–4th.</span>
+                <label class="check"><input id="hero-pool" type="checkbox" checked> Only heroes in the current pool</label>
+            </div>
+            <p class="hint" id="hero-note"></p>
+            <div class="table-wrap">
+                <table class="heroes">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="sr">Portrait</span></th>
+                            <th scope="col"><button data-sort="n">Hero</button></th>
+                            <th scope="col"><button data-sort="lobby">Lobby avg</button></th>
+                            <th scope="col"><button data-sort="avg">Avg place</button></th>
+                            <th scope="col"><button data-sort="top2">Top 2 %</button></th>
+                            <th scope="col"><button data-sort="p1">1st %</button></th>
+                            <th scope="col">Best tribes</th>
+                            <th scope="col">Carry?</th>
+                            <th scope="col">Insta pick?</th>
+                            <th scope="col"><button data-sort="games">Games</button></th>
+                        </tr>
+                    </thead>
+                    <tbody id="hero-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="view-comps" role="tabpanel" aria-labelledby="tab-comps" class="view" hidden>
+            <p class="hint">Comps for the tribes you can play in this lobby, strongest first. Hover (or tap) a card name to see the card.</p>
+            <div id="comp-list" class="comps"></div>
+        </section>
+
+        <section id="view-cards" role="tabpanel" aria-labelledby="tab-cards" class="view" hidden>
+            <div id="groups" class="groups" role="group" aria-label="Card list"></div>
+            <div class="controls">
+                <input id="card-q" type="search" placeholder="Search names and text" aria-label="Search cards">
+                <div id="tiers" class="tiers" role="group" aria-label="Tier"></div>
+            </div>
+            <div class="table-wrap">
+                <table class="cards">
+                    <thead id="card-head"></thead>
+                    <tbody id="card-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p id="credits"></p>
+    </footer>
+
+    <div id="peek" class="peek" hidden><img alt=""></div>
+
+    <script src="data.js?v=1"></script>
+    <script src="app.js?v=1"></script>
+</body>
+</html>
