@@ -107,3 +107,55 @@ tbody tr:hover { background: var(--surface-2); }
     .tribe { min-width: 0; flex: 1 1 28%; padding: 8px; }
     input[type="search"] { min-width: 0; width: 100%; }
 }
+
+/* --- v2: filters, keywords, warband --- */
+.field { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 14px; }
+select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chips.tight { margin: 0; }
+.chip .n { opacity: .75; font-size: 12px; margin-left: 2px; }
+.chip:disabled { opacity: .35; cursor: default; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.seg button { background: var(--surface); border: 0; padding: 6px 12px; cursor: pointer; font-size: 14px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.kw { display: inline-block; font-size: 11px; border: 1px solid var(--border); border-radius: 6px; padding: 0 5px; margin: 2px 2px 0 0; color: var(--muted); }
+
+.add { position: relative; display: block; padding: 0; border: 0; background: none; cursor: copy; border-radius: 8px; }
+.add::after { content: "+"; position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-weight: 700; line-height: 20px; text-align: center; opacity: 0; transition: opacity .15s; }
+.add:hover::after, .add:focus-visible::after { opacity: 1; }
+.add.inband .thumb, .unit.inband img { outline: 2px solid var(--good); outline-offset: 1px; }
+
+.units { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.unit { display: flex; flex-direction: column; align-items: center; width: 76px; padding: 0; border: 0; background: none; cursor: copy; font-size: 11px; line-height: 1.2; text-align: center; color: var(--text); }
+.unit img { width: 68px; border-radius: 6px; }
+.unit.small { width: 62px; }
+.unit.small img { width: 54px; }
+.unit.missing { color: var(--muted); cursor: default; padding-top: 8px; }
+.comp .label { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.comp .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.btn-sm { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-weight: 600; font-size: 13px; }
+
+body { padding-bottom: 190px; }
+body.wb-closed { padding-bottom: 64px; }
+.warband { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -8px 24px rgba(0,0,0,.25); padding: 8px 16px 10px; }
+.wb-head { max-width: 1200px; margin: 0 auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.wb-head h2 { font-size: 17px; }
+.wb-tribes { font-size: 13px; flex: 1; min-width: 0; }
+.wb-msg { font-size: 13px; color: var(--accent); }
+.wb-slots { list-style: none; max-width: 1200px; margin: 8px auto 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.wb-slots[hidden] { display: none; }
+.slot { width: 100%; height: 124px; border: 1px dashed var(--border); border-radius: 10px; background: var(--surface-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; font-size: 11px; line-height: 1.15; color: var(--muted); text-align: center; overflow: hidden; }
+button.slot { border-style: solid; cursor: pointer; color: var(--text); }
+button.slot:hover { border-color: var(--bad); }
+.slot img { max-width: 100%; height: 86px; object-fit: contain; }
+.slot .nm { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 640px) {
+    .slot { height: 92px; }
+    .slot img { height: 60px; }
+    .slot .nm { font-size: 10px; }
+    body { padding-bottom: 160px; }
+    .field { width: 100%; justify-content: space-between; }
+}
+.tabs { overflow-x: auto; }
+.tabs button { flex: none; }
