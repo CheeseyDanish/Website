@@ -75,6 +75,11 @@
         });
         return { name: g.name, cols: g.header.map((h) => ({ key: HKEY[h], label: h })), rows };
     });
+    // Only minions (including Timewarped minions) can go in the warband.
+    const isMinion = (id) => {
+        const r = cardById[id];
+        return !!r && (r.kind === 'Minion' || (r.kind === 'Timewarped' && /^Minion/.test(r.type || '')));
+    };
     const tierRank = (v) => (typeof v === 'number' ? v : v === 'Minor' ? 10 : v === 'Major' ? 11 : 99);
     const tribeText = (r) => (r.all ? 'All' : r.tribes.join(', '));
     const ALL_CARDS = Object.values(cardById)
@@ -201,6 +206,9 @@
     /* ---------- card tables (Cards and Keywords tabs share this) ---------- */
     const inBand = (id) => warband.includes(id);
     function thumbCell(r) {
+        if (!isMinion(r.id)) {   // spells can be looked at but not added to the warband
+            return `<td><img class="thumb" loading="lazy" src="${cardArt(r.id, 256)}" alt="${esc(r.name)}" data-peek="${cardArt(r.id, 512)}" tabindex="0"></td>`;
+        }
         return `<td><button type="button" class="add${inBand(r.id) ? ' inband' : ''}" data-add="${r.id}" data-peek="${cardArt(r.id, 512)}" ` +
             `aria-label="Add ${esc(r.name)} to warband"><img class="thumb" loading="lazy" src="${cardArt(r.id, 256)}" alt=""></button></td>`;
     }
@@ -347,6 +355,10 @@
         return '<div class="units">' + splitNames(list).map((n) => {
             const id = cardIdByName[n];
             if (!id) return `<span class="unit missing${small ? ' small' : ''}">${esc(n)}</span>`;
+            if (!isMinion(id)) {
+                return `<span class="unit spell${small ? ' small' : ''}" data-peek="${cardArt(id, 512)}" tabindex="0">` +
+                    `<img loading="lazy" src="${cardArt(id, 256)}" alt="">${esc(n)}</span>`;
+            }
             return `<button type="button" class="unit${small ? ' small' : ''}${inBand(id) ? ' inband' : ''}" data-add="${id}" ` +
                 `data-peek="${cardArt(id, 512)}" aria-label="Add ${esc(n)} to warband"><img loading="lazy" src="${cardArt(id, 256)}" alt="">${esc(n)}</button>`;
         }).join('') + '</div>';
@@ -373,7 +385,7 @@
     }
 
     /* ---------- warband ---------- */
-    let warband = (Store.get('warband') || []).filter((id) => cardById[id]).slice(0, WARBAND_SIZE);
+    let warband = (Store.get('warband') || []).filter(isMinion).slice(0, WARBAND_SIZE);
     let msgTimer = 0;
     function say(text) {
         $('wb-msg').textContent = text;
@@ -381,12 +393,13 @@
         msgTimer = setTimeout(() => { $('wb-msg').textContent = ''; }, 2500);
     }
     function setWarband(ids) {
-        warband = ids.slice(0, WARBAND_SIZE);
+        warband = ids.filter(isMinion).slice(0, WARBAND_SIZE);
         Store.set('warband', warband);
         renderWarband();
         refreshInBand();
     }
     function addToWarband(id) {
+        if (!isMinion(id)) { say('Only minions can go in the warband.'); return; }
         if (warband.length >= WARBAND_SIZE) { say('Warband is full. Click a unit in it to remove it.'); return; }
         setWarband([...warband, id]);
         say(`Added ${cardById[id].name}`);
@@ -481,23 +494,37 @@
         peekRel.innerHTML = rel;
         peekRel.hidden = !rel;
         peek.hidden = false;
+        last = { x, y };
         place(x, y);
-        peekImg.onload = () => place(x, y);
-        peekRel.querySelectorAll('img').forEach((i) => { i.onload = () => place(x, y); });
+        const replace = () => { if (!peek.hidden) place(last.x, last.y); };
+        peekImg.onload = replace;
+        peekRel.querySelectorAll('img').forEach((i) => { i.onload = replace; });
     }
-    function hide() { peek.hidden = true; pinned = null; }
-    document.addEventListener('mouseover', (e) => {
-        const el = e.target.closest('[data-peek]');
-        if (el && !pinned) show(el, e.clientX, e.clientY);
-    });
-    document.addEventListener('mousemove', (e) => {
-        if (!peek.hidden && !pinned && e.target.closest('[data-peek]')) place(e.clientX, e.clientY);
-    });
-    document.addEventListener('mouseout', (e) => {
-        const from = e.target.closest('[data-peek]');
-        const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('[data-peek]') : null;
-        if (!pinned && from && from !== to) hide();
-    });
+    function hide() { peek.hidden = true; pinned = null; current = null; }
+
+    // The big card follows whatever is under the pointer right now: it changes or disappears the
+    // moment the pointer leaves a picture, even if the page re-rendered under it.
+    let current = null, last = { x: 0, y: 0 }, lastPointer = 'mouse';
+    function track(e) {
+        lastPointer = e.pointerType || 'mouse';
+        if (lastPointer === 'touch' || pinned) return;
+        const el = e.target.closest ? e.target.closest('[data-peek]') : null;
+        if (el !== current) {
+            current = el;
+            if (el) show(el, e.clientX, e.clientY); else hide();
+        } else if (el) {
+            last = { x: e.clientX, y: e.clientY };
+            place(e.clientX, e.clientY);
+        }
+    }
+    document.addEventListener('pointerover', track);
+    document.addEventListener('pointermove', track);
+    document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; });
+    document.documentElement.addEventListener('mouseleave', () => { if (!pinned) hide(); });
+    addEventListener('blur', () => hide());
+    new MutationObserver(() => { if (current && !current.isConnected) hide(); })
+        .observe(document.body, { childList: true, subtree: true });
+
     document.addEventListener('click', (e) => {
         const add = e.target.closest('[data-add]');
         if (add) { addToWarband(add.dataset.add); return; }
@@ -518,8 +545,9 @@
             setOpen(true);
             return;
         }
-        const el = e.target.closest('[data-peek]');   // hero portraits: tap to pin on touch screens
-        if (el) { pinned = pinned === el ? null : el; if (pinned) show(el, innerWidth / 2 - 150, innerHeight / 2); else hide(); }
+        // Touch screens have no hover: tapping a hero or spell picture opens it until the next tap.
+        const el = e.target.closest('[data-peek]');
+        if (el && lastPointer !== 'mouse' && pinned !== el) { hide(); show(el, innerWidth / 2 - 170, innerHeight / 2); pinned = el; }
         else if (pinned) hide();
     });
     document.addEventListener('focusin', (e) => {

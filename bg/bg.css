@@ -177,3 +177,58 @@ button.slot:hover { border-color: var(--bad); }
     .rel-grid { grid-template-columns: repeat(var(--n), 70px); }
     .rel-grid img { width: 70px; height: 84px; }
 }
+
+/* --- v5: larger page, bigger previews, spells not addable --- */
+body { font-size: 17px; }
+.top, main, .foot, .wb-head, .wb-slots { max-width: 1440px; }
+h1 { font-size: clamp(32px, 5vw, 48px); }
+h2 { font-size: 23px; }
+.hint, .field, .check { font-size: 16px; }
+.tribe { padding: 10px 20px; font-size: 17px; min-width: 110px; }
+.tabs button { padding: 12px 22px; font-size: 17px; }
+.chip, .seg button { font-size: 15px; padding: 6px 14px; }
+select, input[type="search"] { font-size: 16px; padding: 8px 12px; }
+thead th { font-size: 15px; }
+th, td { padding: 10px 12px; }
+.heroes .thumb { width: 76px; height: 76px; }
+.cards .thumb { width: 100px; }
+.cards td:last-child { min-width: 340px; }
+.kw { font-size: 12px; }
+.unit { width: 96px; font-size: 12px; }
+.unit img { width: 88px; }
+.unit.small { width: 80px; }
+.unit.small img { width: 72px; }
+.unit.spell { cursor: zoom-in; }
+.comps { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.comp h3 { font-size: 19px; }
+.comp .tip, .comp .label { font-size: 15px; }
+
+.peek .peek-main { width: 360px; }
+.peek.hero .peek-main { width: 300px; }
+.rel-label { font-size: 14px; }
+.rel-grid { grid-template-columns: repeat(var(--n), 150px); gap: 8px; }
+.rel-grid img { width: 150px; height: 190px; }
+.rel-grid figcaption { font-size: 13px; }
+
+body { padding-bottom: 230px; }
+body.wb-closed { padding-bottom: 70px; }
+.wb-head h2 { font-size: 20px; }
+.wb-tribes, .wb-msg { font-size: 15px; }
+.slot { height: 160px; font-size: 13px; }
+.slot img { height: 118px; }
+
+@media (max-width: 900px) {
+    .peek .peek-main { width: 260px; }
+    .rel-grid { grid-template-columns: repeat(min(var(--n), 3), 110px); }
+    .rel-grid img { width: 110px; height: 140px; }
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; padding-bottom: 170px; }
+    .comps { grid-template-columns: 1fr; }
+    .tribe { min-width: 0; padding: 8px; font-size: 15px; }
+    .peek .peek-main { width: 220px; }
+    .rel-grid { grid-template-columns: repeat(min(var(--n), 3), 96px); }
+    .rel-grid img { width: 96px; height: 120px; }
+    .slot { height: 100px; font-size: 10px; }
+    .slot img { height: 66px; }
+}
