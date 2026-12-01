@@ -447,7 +447,7 @@
     });
 
     /* ---------- big card on hover / focus; clicks add, remove or load ---------- */
-    const peek = $('peek'), peekImg = peek.querySelector('img');
+    const peek = $('peek'), peekImg = peek.querySelector('img'), peekRel = $('peek-rel');
     let pinned = null;
     function place(x, y) {
         const w = peek.offsetWidth || 300, h = peek.offsetHeight || 420;
@@ -457,12 +457,33 @@
         top = Math.min(Math.max(8, top), innerHeight - h - 8);
         peek.style.left = left + 'px'; peek.style.top = top + 'px';
     }
+    // Related cards (from data.js `rel`: [cards this one creates or mentions, cards that create or mention it]).
+    const REL = D.rel || {}, TOK = D.tok || {};
+    const relName = (id) => (cardById[id] ? cardById[id].name : TOK[id] || '');
+    function relatedHtml(id) {
+        const r = REL[id];
+        if (!r) return '';
+        const seen = new Set([relName(id)]);
+        const uniq = (ids) => ids.filter((x) => { const n = relName(x); if (!n || seen.has(n)) return false; seen.add(n); return true; });
+        const makes = uniq(r[0]);
+        const from = uniq(r[1]);
+        const block = (label, ids) => !ids.length ? '' :
+            `<div class="rel-label">${label}</div><div class="rel-grid" style="--n:${Math.min(ids.length, 4)}">` +
+            ids.map((x) => `<figure><img src="${cardArt(x, 256)}" alt="" onerror="this.style.visibility='hidden'"><figcaption>${esc(relName(x))}</figcaption></figure>`).join('') +
+            '</div>';
+        return block('Creates / mentions', makes) + block('Comes from', from);
+    }
     function show(el, x, y) {
         peekImg.src = el.dataset.peek;
         peek.classList.toggle('hero', el.dataset.kind === 'hero');
+        const m = /\/512x\/([^/]+)\.png$/.exec(el.dataset.peek);
+        const rel = m ? relatedHtml(m[1]) : '';
+        peekRel.innerHTML = rel;
+        peekRel.hidden = !rel;
         peek.hidden = false;
         place(x, y);
         peekImg.onload = () => place(x, y);
+        peekRel.querySelectorAll('img').forEach((i) => { i.onload = () => place(x, y); });
     }
     function hide() { peek.hidden = true; pinned = null; }
     document.addEventListener('mouseover', (e) => {

@@ -98,8 +98,8 @@ tbody tr:hover { background: var(--surface-2); }
 .empty { padding: 24px; color: var(--muted); }
 
 .peek { position: fixed; z-index: 10; pointer-events: none; filter: drop-shadow(0 10px 30px rgba(0,0,0,.5)); }
-.peek img { display: block; width: 300px; max-width: 80vw; }
-.peek.hero img { width: 260px; border-radius: 16px; }
+.peek .peek-main { display: block; width: 300px; max-width: 80vw; }
+.peek.hero .peek-main { width: 260px; border-radius: 16px; }
 
 .foot { color: var(--muted); font-size: 13px; padding-top: 16px; padding-bottom: 32px; }
 
@@ -159,3 +159,21 @@ button.slot:hover { border-color: var(--bad); }
 }
 .tabs { overflow-x: auto; }
 .tabs button { flex: none; }
+
+/* --- v4: related cards beside the big card --- */
+.peek { display: flex; align-items: flex-start; gap: 12px; max-width: calc(100vw - 16px); }
+.peek .peek-main { flex: none; }
+.peek-rel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 8px 10px 10px; filter: none; }
+.peek-rel[hidden] { display: none; }
+.rel-label { font-size: 12px; font-weight: 700; color: var(--muted); margin: 2px 0 4px; }
+.rel-label + .rel-grid + .rel-label { margin-top: 8px; }
+.rel-grid { display: grid; grid-template-columns: repeat(var(--n), 92px); gap: 6px; }
+.rel-grid figure { margin: 0; text-align: center; }
+.rel-grid img { display: block; width: 92px; height: 110px; object-fit: contain; }
+.rel-grid figcaption { font-size: 11px; line-height: 1.15; color: var(--text); }
+@media (max-width: 640px) {
+    .peek { flex-direction: column; align-items: center; }
+    .peek .peek-main { width: 200px; }
+    .rel-grid { grid-template-columns: repeat(var(--n), 70px); }
+    .rel-grid img { width: 70px; height: 84px; }
+}
