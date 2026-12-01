@@ -1,0 +1,41 @@
+# Refreshes the Battlegrounds Duos prep page (bg/) with the latest hero stats, comps and card pool.
+# Runs every day; you can also start it by hand from the repo's Actions tab ("Run workflow").
+name: Update Battlegrounds data
+
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 09:23 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bg-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild bg/data.js
+        run: python bg/tools/update_data.py
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- bg/data.js; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bg/data.js
+          git commit -m "Update Battlegrounds data ($(date -u +%Y-%m-%d))"
+          git push

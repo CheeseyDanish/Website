@@ -631,8 +631,8 @@
         try { localStorage.setItem('darkMode', String(dark)); } catch (e) { /* ignore */ }
     });
 
-    $('credits').innerHTML = `Hero stats: Firestone Duos, all ranks, last patch before Season 15 (pulled ${esc(D.stats)}). ` +
-        'Comps from Firestone\'s Duos comp guides (written before Season 15). Card data and art: hsbg.cards and HearthstoneJSON. ' +
+    $('credits').innerHTML = `Updated automatically every day. Hero stats: Firestone Duos, all ranks, current patch (as of ${esc(D.stats)}). ` +
+        'Comps from Firestone\'s comp guides. Card data and art: hsbg.cards and HearthstoneJSON. ' +
         'Not affiliated with Blizzard.';
 
     function renderAll() { renderTribes(); renderHeroes(); renderComps(); renderGroups(); renderCards(); renderKeywords(); }
