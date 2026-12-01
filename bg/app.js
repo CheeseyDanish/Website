@@ -179,7 +179,8 @@
             ? 'Lobby avg = this hero\'s average Duos placement in lobbies with your tribes. Green means better than its overall average.'
             : 'Pick lobby tribes above to rank heroes for that lobby.';
         $('hero-body').innerHTML = rows.map((h, i) => {
-            const img = h.id ? `<img class="thumb" loading="lazy" src="${ART_HERO}256x/${h.id}.jpg" alt="" data-peek="${ART_HERO}512x/${h.id}.jpg" data-kind="hero" tabindex="0">` : '';
+            const img = h.id ? `<button type="button" class="open" data-open="hero:${h.id}" data-name="${esc(h.n)}" data-peek="${ART_HERO}512x/${h.id}.jpg" data-kind="hero" aria-label="Open ${esc(h.n)}">` +
+                `<img class="thumb" loading="lazy" src="${ART_HERO}256x/${h.id}.jpg" alt=""></button>` : '';
             if (h.avg == null) {
                 return `<tr><td>${img}</td><td>${esc(h.n)}</td><td colspan="5" class="dim">${esc(h.status)}</td>` +
                     `${yesCell(h.carry)}${yesCell(h.insta)}<td></td></tr>`;
@@ -205,12 +206,12 @@
 
     /* ---------- card tables (Cards and Keywords tabs share this) ---------- */
     const inBand = (id) => warband.includes(id);
+    // Picture opens the big view (card + related cards); "+ Add" (minions only) adds to the warband.
+    const addBtn = (id, name) => isMinion(id)
+        ? `<button type="button" class="addbtn${inBand(id) ? ' inband' : ''}" data-add="${id}" aria-label="Add ${esc(name)} to warband">+ Add</button>` : '';
     function thumbCell(r) {
-        if (!isMinion(r.id)) {   // spells can be looked at but not added to the warband
-            return `<td><img class="thumb" loading="lazy" src="${cardArt(r.id, 256)}" alt="${esc(r.name)}" data-peek="${cardArt(r.id, 512)}" tabindex="0"></td>`;
-        }
-        return `<td><button type="button" class="add${inBand(r.id) ? ' inband' : ''}" data-add="${r.id}" data-peek="${cardArt(r.id, 512)}" ` +
-            `aria-label="Add ${esc(r.name)} to warband"><img class="thumb" loading="lazy" src="${cardArt(r.id, 256)}" alt=""></button></td>`;
+        return `<td><div class="pic"><button type="button" class="open" data-open="${r.id}" data-peek="${cardArt(r.id, 512)}" ` +
+            `aria-label="Open ${esc(r.name)}"><img class="thumb" loading="lazy" src="${cardArt(r.id, 256)}" alt=""></button>${addBtn(r.id, r.name)}</div></td>`;
     }
     function cell(r, key) {
         const v = r[key];
@@ -355,12 +356,8 @@
         return '<div class="units">' + splitNames(list).map((n) => {
             const id = cardIdByName[n];
             if (!id) return `<span class="unit missing${small ? ' small' : ''}">${esc(n)}</span>`;
-            if (!isMinion(id)) {
-                return `<span class="unit spell${small ? ' small' : ''}" data-peek="${cardArt(id, 512)}" tabindex="0">` +
-                    `<img loading="lazy" src="${cardArt(id, 256)}" alt="">${esc(n)}</span>`;
-            }
-            return `<button type="button" class="unit${small ? ' small' : ''}${inBand(id) ? ' inband' : ''}" data-add="${id}" ` +
-                `data-peek="${cardArt(id, 512)}" aria-label="Add ${esc(n)} to warband"><img loading="lazy" src="${cardArt(id, 256)}" alt="">${esc(n)}</button>`;
+            return `<div class="unit${small ? ' small' : ''}"><button type="button" class="open" data-open="${id}" data-peek="${cardArt(id, 512)}" ` +
+                `aria-label="Open ${esc(n)}"><img loading="lazy" src="${cardArt(id, 256)}" alt="">${esc(n)}</button>${addBtn(id, n)}</div>`;
         }).join('') + '</div>';
     }
     let compRows = [];
@@ -389,6 +386,8 @@
     let msgTimer = 0;
     function say(text) {
         $('wb-msg').textContent = text;
+        const st = document.getElementById('dt-status');   // also report inside the big view
+        if (st) st.textContent = text;
         clearTimeout(msgTimer);
         msgTimer = setTimeout(() => { $('wb-msg').textContent = ''; }, 2500);
     }
@@ -416,13 +415,14 @@
             ts.forEach((t) => { tally[t] = (tally[t] || 0) + 1; });
         });
         $('wb-tribes').textContent = Object.entries(tally).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ×${n}`).join(' · ') ||
-            'Click card pictures to add units.';
+            'Use "+ Add" under a minion to add it.';
         let html = '';
         for (let i = 0; i < WARBAND_SIZE; i++) {
             const id = warband[i];
             html += id
-                ? `<li><button type="button" class="slot" data-remove="${i}" data-peek="${cardArt(id, 512)}" aria-label="Remove ${esc(cardById[id].name)}">` +
-                  `<img src="${cardArt(id, 256)}" alt=""><span class="nm">${esc(cardById[id].name)}</span></button></li>`
+                ? `<li><div class="slot filled"><button type="button" class="open" data-open="${id}" data-peek="${cardArt(id, 512)}" aria-label="Open ${esc(cardById[id].name)}">` +
+                  `<img src="${cardArt(id, 256)}" alt=""><span class="nm">${esc(cardById[id].name)}</span></button>` +
+                  `<button type="button" class="x" data-remove="${i}" aria-label="Remove ${esc(cardById[id].name)}">×</button></div></li>`
                 : `<li><div class="slot">Empty</div></li>`;
         }
         $('wb-slots').innerHTML = html;
@@ -473,17 +473,24 @@
     // Related cards (from data.js `rel`: [cards this one creates or mentions, cards that create or mention it]).
     const REL = D.rel || {}, TOK = D.tok || {};
     const relName = (id) => (cardById[id] ? cardById[id].name : TOK[id] || '');
-    function relatedHtml(id) {
+    const FROM = {};   // reverse links, so generated cards (tokens) also know what makes them
+    Object.entries(REL).forEach(([id, r]) => r[0].forEach((m) => { (FROM[m] = FROM[m] || []).push(id); }));
+    function relLists(id) {
         const r = REL[id];
-        if (!r) return '';
         const seen = new Set([relName(id)]);
         const uniq = (ids) => ids.filter((x) => { const n = relName(x); if (!n || seen.has(n)) return false; seen.add(n); return true; });
-        const makes = uniq(r[0]);
-        const from = uniq(r[1]);
+        const makes = uniq(r ? r[0] : []);
+        const from = uniq(r ? r[1] : (FROM[id] || []));
+        return { makes, from };
+    }
+    // big = the clickable version used in the big view; otherwise the small hover version.
+    function relatedHtml(id, big) {
+        const { makes, from } = relLists(id);
+        const fig = (x) => big
+            ? `<button type="button" class="open rel-card" data-open="${x}"><img src="${cardArt(x, 256)}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(relName(x))}</span></button>`
+            : `<figure><img src="${cardArt(x, 256)}" alt="" onerror="this.style.visibility='hidden'"><figcaption>${esc(relName(x))}</figcaption></figure>`;
         const block = (label, ids) => !ids.length ? '' :
-            `<div class="rel-label">${label}</div><div class="rel-grid" style="--n:${Math.min(ids.length, 4)}">` +
-            ids.map((x) => `<figure><img src="${cardArt(x, 256)}" alt="" onerror="this.style.visibility='hidden'"><figcaption>${esc(relName(x))}</figcaption></figure>`).join('') +
-            '</div>';
+            `<div class="rel-label">${label}</div><div class="rel-grid" style="--n:${Math.min(ids.length, 4)}">${ids.map(fig).join('')}</div>`;
         return block('Creates / mentions', makes) + block('Comes from', from);
     }
     function show(el, x, y) {
@@ -508,20 +515,24 @@
     function track(e) {
         lastPointer = e.pointerType || 'mouse';
         if (lastPointer === 'touch' || pinned) return;
+        if (dlg.open) { if (!peek.hidden) hide(); return; }   // no hover previews over the big view
         const el = e.target.closest ? e.target.closest('[data-peek]') : null;
-        if (el !== current) {
-            current = el;
-            if (el) show(el, e.clientX, e.clientY); else hide();
-        } else if (el) {
-            last = { x: e.clientX, y: e.clientY };
-            place(e.clientX, e.clientY);
-        }
+        if (!el) { if (!peek.hidden) hide(); return; }       // off every picture: always close
+        if (el !== current || peek.hidden) { current = el; show(el, e.clientX, e.clientY); }
+        else { last = { x: e.clientX, y: e.clientY }; place(e.clientX, e.clientY); }
     }
     document.addEventListener('pointerover', track);
     document.addEventListener('pointermove', track);
     document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; });
+    // Pointer left the page (e.g. moved onto another window or the browser's own UI).
+    document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && !pinned) hide(); });
     document.documentElement.addEventListener('mouseleave', () => { if (!pinned) hide(); });
     addEventListener('blur', () => hide());
+    // Safety net: if the picture it belongs to is no longer hovered or keyboard-focused, close it.
+    setInterval(() => {
+        if (peek.hidden || pinned) return;
+        if (!current || !current.isConnected || !(current.matches(':hover') || current.matches(':focus-visible'))) hide();
+    }, 200);
     new MutationObserver(() => { if (current && !current.isConnected) hide(); })
         .observe(document.body, { childList: true, subtree: true });
 
@@ -539,26 +550,68 @@
         const comp = e.target.closest('[data-comp]');
         if (comp) {
             const c = compRows[Number(comp.dataset.comp)];
-            const ids = [...namesToIds(c.core), ...namesToIds(c.addons)];
+            const ids = [...namesToIds(c.core), ...namesToIds(c.addons)].filter(isMinion);
             setWarband(ids);
             say(`Loaded ${c.name}${ids.length > WARBAND_SIZE ? ` (first ${WARBAND_SIZE} units)` : ''}`);
             setOpen(true);
             return;
         }
-        // Touch screens have no hover: tapping a hero or spell picture opens it until the next tap.
-        const el = e.target.closest('[data-peek]');
-        if (el && lastPointer !== 'mouse' && pinned !== el) { hide(); show(el, innerWidth / 2 - 170, innerHeight / 2); pinned = el; }
-        else if (pinned) hide();
+        const open = e.target.closest('[data-open]');
+        if (open) { hide(); openDetail(open.dataset.open, open.closest('#detail') ? 'push' : 'new', open.dataset.name); return; }
+        if (e.target === dlg) dlg.close();   // click on the dimmed backdrop
     });
+
+    /* ---------- big view: click any picture to see the card large with all its related cards ---------- */
+    const dlg = $('detail');
+    let trail = [];   // cards opened from inside the big view, for the Back button
+    function cardFacts(id) {
+        const r = cardById[id];
+        if (!r) return { title: relName(id), line: 'Created by other cards', text: '', kw: [] };
+        const tier = typeof r.tier === 'number' ? `Tier ${r.tier}` : r.tier ? `${r.tier} Timewarped` : '';
+        const tribe = r.all ? 'All tribes' : r.tribes.length ? r.tribes.join(', ') : r.kind === 'Minion' ? 'Neutral' : '';
+        const kind = r.kind === 'Timewarped' ? (isMinion(id) ? 'Timewarped minion' : 'Timewarped spell') : r.kind;
+        return { title: r.name, line: [kind, tier, tribe, r.duos ? 'Duos only' : ''].filter(Boolean).join(' · '), text: r.text, kw: r.kw };
+    }
+    function openDetail(key, mode, heroName) {
+        if (mode === 'push' && dlg.dataset.key) trail.push(dlg.dataset.key);
+        if (mode === 'new') trail = [];
+        dlg.dataset.key = key;
+        let html;
+        if (key.startsWith('hero:')) {
+            const id = key.slice(5);
+            const h = D.heroes.find((x) => x.id === id) || { n: heroName || '' };
+            const stats = h.avg != null
+                ? `Avg place ${h.avg.toFixed(2)} · Top 2 ${(h.p[0] + h.p[1]).toFixed(1)}% · 1st ${h.p[0].toFixed(1)}% · ${h.games.toLocaleString()} games`
+                : esc(h.status || '');
+            html = `<div class="dt-main"><img class="dt-card hero" src="${ART_HERO}512x/${id}.jpg" alt="">` +
+                `<div class="dt-info"><h2 id="dt-name">${esc(h.n)}</h2><p class="dim">${stats}</p>` +
+                (h.best ? `<p>Best tribes: ${esc(h.best)}</p>` : '') +
+                `<p>Carry: ${esc(h.carry || '–')} · Insta pick: ${esc(h.insta || '–')}</p></div></div>`;
+        } else {
+            const f = cardFacts(key);
+            const rel = relatedHtml(key, true);
+            html = `<div class="dt-main"><img class="dt-card" src="${cardArt(key, 512)}" alt="">` +
+                `<div class="dt-info"><h2 id="dt-name">${esc(f.title)}</h2><p class="dim">${esc(f.line)}</p>` +
+                (f.text ? `<p class="dt-text">${esc(f.text)}</p>` : '') +
+                (f.kw.length ? `<p>${f.kw.map((k) => `<span class="kw">${esc(k)}</span>`).join('')}</p>` : '') +
+                (isMinion(key) ? `<p><button type="button" class="btn-sm addbtn big${inBand(key) ? ' inband' : ''}" data-add="${key}">+ Add to warband</button> <span id="dt-status" class="dim" role="status"></span></p>` : '') +
+                `</div></div>` +
+                (rel ? `<div class="dt-rel">${rel}</div>` : '<p class="dim">No related cards.</p>');
+        }
+        $('dt-body').innerHTML = html;
+        $('dt-back').hidden = !trail.length;
+        if (!dlg.open) dlg.showModal();
+        dlg.scrollTop = 0;
+    }
+    $('dt-close').addEventListener('click', () => dlg.close());
+    $('dt-back').addEventListener('click', () => { const k = trail.pop(); if (k) openDetail(k, 'back'); });
+    dlg.addEventListener('close', () => { trail = []; delete dlg.dataset.key; });
     document.addEventListener('focusin', (e) => {
         const el = e.target.closest('[data-peek]');
         if (el && e.target.matches(':focus-visible')) { const r = el.getBoundingClientRect(); show(el, r.right, r.top + r.height / 2); }
     });
     document.addEventListener('focusout', (e) => { if (e.target.closest('[data-peek]') && !pinned) hide(); });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') hide();
-        if (e.key === 'Enter' && e.target.matches('img[data-peek]')) e.target.click();
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
     addEventListener('scroll', () => { if (!pinned) hide(); }, { passive: true });
 
     /* ---------- theme ---------- */
