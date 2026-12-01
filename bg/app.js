@@ -415,7 +415,7 @@
             ts.forEach((t) => { tally[t] = (tally[t] || 0) + 1; });
         });
         $('wb-tribes').textContent = Object.entries(tally).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ×${n}`).join(' · ') ||
-            'Use "+ Add" under a minion to add it.';
+            'Use "+ Add" or right-click a minion to add it.';
         let html = '';
         for (let i = 0; i < WARBAND_SIZE; i++) {
             const id = warband[i];
@@ -612,6 +612,16 @@
     });
     document.addEventListener('focusout', (e) => { if (e.target.closest('[data-peek]') && !pinned) hide(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+
+    // Right-click a card picture (or its + Add button) to add it straight to the warband.
+    document.addEventListener('contextmenu', (e) => {
+        const el = e.target.closest('[data-open], [data-add]');
+        if (!el || el.closest('#wb-slots')) return;         // normal menu everywhere else
+        const id = el.dataset.add || el.dataset.open;
+        if (!id || id.startsWith('hero:')) return;
+        e.preventDefault();
+        addToWarband(id);                                    // says "Only minions…" for spells
+    });
     addEventListener('scroll', () => { if (!pinned) hide(); }, { passive: true });
 
     /* ---------- theme ---------- */

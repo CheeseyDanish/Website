@@ -273,3 +273,6 @@ body.wb-closed { padding-bottom: 70px; }
     .dt-rel .rel-grid { grid-template-columns: repeat(2, 1fr); }
     .rel-card img { width: 100%; height: auto; }
 }
+
+/* The flex layout above would otherwise override the hidden attribute and leave the preview on screen. */
+.peek[hidden], .peek-rel[hidden] { display: none !important; }
