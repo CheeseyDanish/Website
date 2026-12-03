@@ -276,3 +276,10 @@ body.wb-closed { padding-bottom: 70px; }
 
 /* The flex layout above would otherwise override the hidden attribute and leave the preview on screen. */
 .peek[hidden], .peek-rel[hidden] { display: none !important; }
+
+/* v7: how-to-play guide on each comp */
+.comp .guide { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.comp .guide p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+.comp .guide .tip { color: var(--muted); }
+.comp .guide .more { font-size: 14px; }
+.comp .guide a { color: var(--accent, inherit); font-weight: 600; }

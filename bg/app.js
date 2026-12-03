@@ -360,6 +360,20 @@
                 `aria-label="Open ${esc(n)}"><img loading="lazy" src="${cardArt(id, 256)}" alt="">${esc(n)}</button>${addBtn(id, n)}</div>`;
         }).join('') + '</div>';
     }
+    const JEEF = 'https://hsreplay.net/battlegrounds/comps/';
+    function compGuide(c) {
+        const link = c.jeef
+            ? `<a href="${JEEF}${esc(c.jeef)}" target="_blank" rel="noopener">Jeef's full guide on HSReplay ↗</a>`
+            : `<a href="${JEEF}" target="_blank" rel="noopener">Jeef's comp list on HSReplay ↗</a> <span class="dim">(no Jeef guide for this one)</span>`;
+        return `<div class="guide">
+                    <div class="label">How to play</div>
+                    ${c.plan ? `<p>${esc(c.plan)}</p>` : ''}
+                    ${c.commit ? `<p><strong>Commit when:</strong> ${esc(c.commit)}</p>` : ''}
+                    ${c.tip ? `<p class="tip"><strong>Firestone tip:</strong> ${esc(c.tip)}</p>` : ''}
+                    ${c.plan || c.commit || c.tip ? '' : '<p class="dim">No written guide yet.</p>'}
+                    <p class="more">${link}</p>
+                </div>`;
+    }
     let compRows = [];
     function renderComps() {
         const order = { yes: 0, maybe: 1 };
@@ -377,7 +391,7 @@
                 ${unitStrip(c.core, false)}
                 <div class="label">Add-ons</div>
                 ${unitStrip(c.addons, true)}
-                ${c.tip ? `<p class="tip">${esc(c.tip)}</p>` : ''}
+                ${compGuide(c)}
             </article>`).join('') || '<p class="empty">No comps for these tribes.</p>';
     }
 

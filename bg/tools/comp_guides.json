@@ -1,0 +1,74 @@
+{
+  "_about": "How-to-play notes for each comp, keyed by Firestone's compId. update_data.py merges these into data.js. 'plan' is the game plan, 'commit' says when to go for it (Firestone's own 'when to commit' wins if it has one), 'jeef' is the comp's page path under https://hsreplay.net/battlegrounds/comps/ (JeefHS's guides). Edit freely; comps without an entry still show Firestone's tip and a link to Jeef's comp list.",
+  "demon_self_damage": {
+    "plan": "Every Demon you play makes Wrath Weaver hit your hero and grow +2/+2. Soul Rewinder and Ashen Corruptor rewind that damage so it costs no health, and Corruptor also buffs the Tavern, so the next Demons you buy come in bigger. Once you find Tichondrius, every hit gives all your Demons +2/+2 and it improves each turn. Brann doubles Imposing Percussionist for more Demons and more hits."
+  },
+  "pirate_bounty": {
+    "plan": "Spend all your gold every turn: Sky Admiral Rogers gives a Bounty for every 9 gold spent, and Proud Privateer casts each Bounty twice. Wizened Captain turns every spell into +3/+2 for your Pirates, and Felfire Conjurer and Shoalfin Mystic make each later spell stronger. Ruthless Pursuer and Shipwrecked Rascal add extra Bounties.",
+    "jeef": "89/pirates-apm-bounties"
+  },
+  "aberration_ooze": {
+    "plan": "Ominous Ooze gives you a Growing Ooze when you play it and again when it dies, and Titus Rivendare doubles that Deathrattle. Discard cards with Shambling Shadowfiend (for gold) and Faceless Necromancer (to give your left-most Aberration Reborn), so your best Aberration fights twice. Tainted Tormentor and Mindbender Ghur'sha get stronger from every discard.",
+    "commit": "Ominous Ooze + a discard outlet (Shambling Shadowfiend or Faceless Necromancer)",
+    "jeef": "109/aberrations-ooze"
+  },
+  "beast_goldrinn's_blessing": {
+    "plan": "Goldrinn's Blessing gives all your Beasts +1/+1 for the rest of the game, wherever they are. Great Direwolf gets you a Blessing every time it attacks, and Ribbiting Magician, Felfire Conjurer and Shoalfin Mystic make every Tavern spell give more. Sewer Lord fills the board with Beasts in combat, and Banana Slamma doubles the Attack of each one summoned.",
+    "commit": "Great Direwolf + a spell booster (Ribbiting Magician, Felfire Conjurer or Shoalfin Mystic)"
+  },
+  "beast_goldrinn": {
+    "plan": "Goldrinn, the Great Wolf's Deathrattle buffs your Beasts. Trigger it extra times with Titus Rivendare and Monstrous Macaw, which repeats your left-most Deathrattle when it attacks, so keep Goldrinn left-most. Sewer Lord, Sewer Rats and Manasaber summon lots of Beasts in combat for the buff to land on, and Banana Slamma doubles their Attack.",
+    "commit": "Goldrinn + Titus Rivendare or Monstrous Macaw",
+    "jeef": "12/beasts-goldrinn"
+  },
+  "demon_shop_buff": {
+    "plan": "Buff the Tavern, then let your Demons eat it. Each spell you cast on Devilish Distractor gives Tavern minions +1/+1 for the rest of the game, and Balinda Stonehearth casts those spells twice. Batty Terrorguard makes a Demon consume a Tavern minion after every spell, and Imp-lusionist's Methodical Madness does the same, so your Demons take on the buffed stats.",
+    "commit": "Devilish Distractor + Batty Terrorguard or Balinda Stonehearth",
+    "jeef": "76/demons-apm-shop-buff"
+  },
+  "dragon_end_of_turn": {
+    "plan": "Stack end-of-turn effects and repeat them. Scaled Sovereign casts Dragonstorm (your Dragons gain +2/+2 at the end of every turn) and refreshes whenever you play a Dragon. Drakkari Enchanter doubles every end-of-turn effect, Felfire Conjurer makes your Tavern spells stronger each turn, and Efficient Engineer re-triggers a minion's end-of-turn effect for 1 gold.",
+    "commit": "Scaled Sovereign or Nether Drake + Drakkari Enchanter",
+    "jeef": "108/dragons-dragonstorm"
+  },
+  "dragon_evoker": {
+    "plan": "Fire-forged Evoker gives your Dragons +2/+2 at the start of every combat and gets bigger every time you cast a Tavern spell. Persistent Poet lets the Dragons next to it keep what they gained in combat for good, so put your best Dragons beside it. Fuel the spells with Sky Admiral Rogers and Proud Privateer, whose Bounties cast twice.",
+    "commit": "Fire-forged Evoker + Persistent Poet",
+    "jeef": "73/dragons-apm-evoker"
+  },
+  "elemental_bonus_keyword": {
+    "plan": "Desert Duelist gives your whole board +6/+6 every time a friendly minion gains a Bonus Keyword. Temple Keeper hands out 2 keywords each turn for 0 gold, Brutal Bristlethorn gains one for every 5 gold you spend, and Apprentice of Sefin gains one at the end of each turn. Spend a lot of gold with Sky Admiral Rogers and Proud Privateer to keep the triggers coming.",
+    "commit": "Desert Duelist + Temple Keeper"
+  },
+  "mech_divine_shield": {
+    "plan": "Keep Divine Shields breaking and turn that into Attack. Surging Sanctifier casts Sanctify (+4 Attack to your shielded minions) whenever you cast a spell on it, and Light Generator makes your spells stronger every time a shield breaks. Defense Mechanism and Deflect-o-Bot keep handing shields back out during combat.",
+    "commit": "Surging Sanctifier + Light Generator",
+    "jeef": "21/mechs-divine-shield"
+  },
+  "mech_automaton": {
+    "plan": "Every Ancestral Automaton you summon makes all later ones +3/+2 bigger, so summon as many as you can. Magnetize Auto Assembler onto your Mechs so each one summons an Automaton when it dies (twice with Titus Rivendare), and Prototype Builder adds one every combat. Kangor's Apprentice brings back your first two Mechs that die.",
+    "commit": "Ancestral Automaton + Auto Assembler or Prototype Builder"
+  },
+  "murloc_spell": {
+    "plan": "Bloodfin Scholar casts a copy of the left-most Tavern spell in your hand at the end of each turn, and Drakkari Enchanter makes that happen twice. Keep a strong stat spell (Echoing Roar, Deepwater Clan or Wave of Gold) left-most in hand and never play it; Squirky adds +3/+3 to it for free. Felfire Conjurer makes every spell bigger each turn.",
+    "commit": "Bloodfin Scholar + a good stat spell to hold"
+  },
+  "quilboar_bonus_keyword": {
+    "plan": "Earthsong Shaman plays a Blood Gem on your minions at the end of each turn, once more for every Bonus Keyword it has, so feed it keywords with Temple Keeper (2 per turn for 0 gold). Voidtouched Geopriestess plays 2 Blood Gems on everything whenever a minion gains a keyword, and Sanguine Refiner makes every Blood Gem stronger.",
+    "commit": "Earthsong Shaman + Temple Keeper",
+    "jeef": "106/quilboar-keyword-end-of-turn"
+  },
+  "undead_attack": {
+    "plan": "Forsaken Weaver gives your Undead +3 Attack for the rest of the game after every Tavern spell you cast. Get lots of spells from Sky Admiral Rogers (a Bounty for every 9 gold spent) and Proud Privateer (Bounties cast twice); Ruthless Pursuer and Shipwrecked Rascal add more. Reborn Undead like Handless Forsaken and Prosthetic Hand use that Attack twice.",
+    "commit": "Forsaken Weaver + Sky Admiral Rogers"
+  },
+  "elemental_deathrattle": {
+    "plan": "Land Upheaver's Deathrattle gives your Elementals +2/+2, and it gets bigger for every Elemental you've played this game, so play as many Elementals as you can. Trigger it again with Titus Rivendare and Monstrous Macaw (keep Upheaver left-most). Gentle Djinni and Tavern Tempest keep handing you Elementals to play, and Brann doubles the Battlecries.",
+    "commit": "Land Upheaver + Titus Rivendare or Monstrous Macaw"
+  },
+  "undead_overflow": {
+    "plan": "Fill your board so extra summons don't fit: Catacomb Crasher gives all your minions +2/+2 for good each time that happens. Use Scaretaker to put Unholy Ritual (summon two Skeletons on death) on your Undead, and Titus Rivendare and Monstrous Macaw to trigger those Deathrattles again. Thundering Abomination grows +6/+6 for every Undead that doesn't fit.",
+    "commit": "Catacomb Crasher + Scaretaker or Titus Rivendare",
+    "jeef": "6/undead-overflow"
+  }
+}

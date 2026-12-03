@@ -22,6 +22,7 @@ import urllib.request
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / 'data.js'
+GUIDES = Path(__file__).resolve().parent / 'comp_guides.json'   # hand-written how-to-play notes per comp
 HSBG = 'https://hsbg.cards/api/v1/cards?pool=current&limit=200&offset={}'
 STATS = 'https://static.zerotoheroes.com/api/bgs/duo/hero-stats/mmr-100/last-patch/overview-from-hourly.gz.json'
 COMPS = 'https://static.zerotoheroes.com/hearthstone/data/battlegrounds-strategies/bgs-comps-strategies.gz.json'
@@ -171,6 +172,7 @@ def main():
 
     # ---------- comps ----------
     ext = {x['externalId']: x for x in pool}
+    guides = json.loads(GUIDES.read_text(encoding='utf8'))
     comps = []
     for c in strat:
         if not (c.get('name') or '').strip():
@@ -180,11 +182,14 @@ def main():
         add = [ext[k['cardId']]['name'] for k in c['cards'] if k['status'] != 'CORE' and k['cardId'] in ext]
         if not core:
             continue
-        tip = clean(c['tips'][-1]['tip']) if c.get('tips') else ''
+        last = c['tips'][-1] if c.get('tips') else {}
+        tip = clean(last.get('tip'))
+        g = guides.get(c.get('compId'), {})
         name = re.sub(r'\s+', ' ', c['name'].replace('_', ' ')).strip()
         comps.append({'name': name, 'tribe': name.split()[0], 'power': (c.get('powerLevel') or '?')[:1],
                       'difficulty': c.get('difficulty'), 'core': ', '.join(core), 'addons': ', '.join(add),
-                      'missing': ncore - len(core), 'tip': tip})
+                      'missing': ncore - len(core), 'tip': tip, 'plan': g.get('plan', ''),
+                      'commit': clean(last.get('whenToCommit')) or g.get('commit', ''), 'jeef': g.get('jeef', '')})
 
     # ---------- related cards ----------
     in_lists = {r['id'] for g in groups for r in g['cards']}
