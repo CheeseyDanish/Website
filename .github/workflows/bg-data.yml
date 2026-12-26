@@ -1,10 +1,12 @@
-# Refreshes the Battlegrounds Duos prep page (bg/) with the latest hero stats, comps and card pool.
+# Refreshes the Battlegrounds Duos prep page (bg/) with the latest hero stats, comps and card pool,
+# and Battlegroundle (bg/dle/) with the latest minions, heroes and play counts. If one half fails, the other still updates
+# and the run is marked failed.
 # Runs every day; you can also start it by hand from the repo's Actions tab ("Run workflow").
 name: Update Battlegrounds data
 
 on:
   schedule:
-    - cron: '23 9 * * *'   # 09:23 UTC daily
+    - cron: '41 9 * * *'   # 09:41 UTC daily
   workflow_dispatch:
 
 permissions:
@@ -28,14 +30,24 @@ jobs:
       - name: Rebuild bg/data.js
         run: python bg/tools/update_data.py
 
-      - name: Commit if anything changed
+      # Only keep the new game data if the game's own checks pass with it.
+      - name: Rebuild bg/dle/data.js
+        if: ${{ !cancelled() }}
         run: |
-          if git diff --quiet -- bg/data.js; then
+          if ! { node bg/dle/tools/update-data.js && node bg/dle/tools/test.js; }; then
+            git checkout -- bg/dle/data.js
+            exit 1
+          fi
+
+      - name: Commit if anything changed
+        if: ${{ !cancelled() }}
+        run: |
+          if git diff --quiet -- bg/data.js bg/dle/data.js; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bg/data.js
+          git add bg/data.js bg/dle/data.js
           git commit -m "Update Battlegrounds data ($(date -u +%Y-%m-%d))"
           git push
