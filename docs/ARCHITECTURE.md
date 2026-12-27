@@ -14,7 +14,6 @@ How the site's pieces fit together. For setup and everyday tasks, see the [READM
 index.html ──▶ script.js ─▶ models.js ─▶ rewards.js ─▶ games/simon.js ─▶ games/worm.js ─▶ games/mines.js ─▶ secrets.js
 Game.html  ──▶ rewards.js ─▶ game.js
 Tidewall.html ──▶ (inline script only) + <iframe src="tidewall/index.html">
-bg/dle/index.html ──▶ data.js ─▶ game.js ─▶ delve.js ─▶ app.js
 ```
 
 Scripts are classic `<script>` tags at the end of `<body>`, so the DOM exists when they run. **Order matters:** a script can only use globals from scripts loaded before it.
@@ -112,7 +111,6 @@ All access is wrapped in `try/catch`; with storage blocked, the site works but f
 | `best_simon`, `best_worm` | games via `api.best` | best round / most apples |
 | `best_mines_wins` | `mines.js` via `api.best` | total boards cleared |
 | `tidewall.run`, `tidewall.best` | `tidewall/` | the Tidewall game's own save |
-| `bgDle.day.<mode>`, `bgDle.stats.<mode>` | `bg/dle/app.js` | Battlegroundle: today's progress, and results and streaks, for `minion`, `ability`, `art`, `hero` and `delve` |
 
 ## Events
 

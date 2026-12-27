@@ -11,7 +11,7 @@ It's plain HTML, CSS and JavaScript, with no framework, build step or package ma
 | `index.html` | The portfolio: hero, Education, Experience, Technical Toolkit, **Projects**, **3D Work** (interactive model viewer), Contact |
 | `Tidewall.html` | **Tidewall**, a wall-defense game I built, embedded from `tidewall/` |
 | `Game.html` | **Brick Breaker**, unlocked by a hidden puzzle on the front page |
-| `bg/dle/` | **Battlegroundle**, five daily Hearthstone Battlegrounds games: guess the minion, ability, art or hero, and Delve, a timed quiz where rare answers score more. Linked from the Battlegrounds prep page (`bg/`) |
+| `bg/dle/` | Forwards to **[Battlegroundle](https://cheeseydanish.github.io/Battlegroundle/)**, five daily Hearthstone Battlegrounds games, which now has its own repo. Linked from the Battlegrounds prep page (`bg/`) |
 | *(dialog on index)* | Three more hidden mini games: **Simon Says**, **Worm** and **Mines** |
 
 **Features**
@@ -132,14 +132,6 @@ The full `api` reference is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#the-m
 
 ### Working on Tidewall 2D
 `tidewall/` is the home of the 2D game: its source (`index.html`, `style.css`, `js/`), its design documents (`tidewall/docs/`) and its rules (`tidewall/CLAUDE.md`). Edit it in place; there's nothing to copy. Run `node tidewall/serve.js` to test it on its own, and add `?dev` to the URL to load the balance bot. The game keeps its save under `localStorage` keys starting with `tidewall.`, so it never collides with the site's keys. The 3D version is a separate Unity project (the **TideWall** repo).
-
-### Update Battlegroundle after a patch
-The daily GitHub Action (`.github/workflows/bg-data.yml`) does this for you, along with the prep page's data. To do it by hand:
-```bash
-node bg/dle/tools/update-data.js
-node bg/dle/tools/test.js
-```
-The first command rebuilds `bg/dle/data.js` with the current minions and heroes, and refreshes Delve's play counts when they are a week old. If a card is wrongly listed as in the pool, add its id to `NOT_IN_POOL` in that script. Puzzles up to tomorrow never change; later days adapt to the new pool. The second checks the rules and the data. The stored schedule runs about 400 days and is topped up by each update.
 
 ## Deployment
 
