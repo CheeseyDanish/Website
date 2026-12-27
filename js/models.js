@@ -107,8 +107,6 @@ const MODELS = [
 /**
  * Build the gallery: one card per MODELS entry, appended to #models-grid.
  * Card structure: article.card.model-card > div.model-stage (viewer + poster) + div.model-body (text).
- * Cards get .reveal.is-visible straight away, because they're created after script.js has
- * already set up the scroll observer.
  */
 (function buildGallery() {
     const grid = document.getElementById('models-grid');
@@ -145,7 +143,7 @@ const MODELS = [
 
     MODELS.forEach((model) => {
         const card = document.createElement('article');
-        card.className = 'card model-card reveal is-visible';
+        card.className = 'card model-card';
 
         const stage = document.createElement('div');
         stage.className = 'model-stage';

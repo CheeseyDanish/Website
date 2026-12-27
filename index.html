@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andrew Simon | Computer Science Portfolio</title>
-    <meta name="description" content="Andrew Simon: Computer Science graduate and IT specialist. Education, experience, projects, 3D work, and contact details.">
-    <meta name="theme-color" content="#1D1814">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231D1814'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23F2B77E' font-family='Georgia,serif' font-weight='700'>AS</text></svg>">
+    <title>Andrew Simon | IT Support, Software and Games</title>
+    <meta name="description" content="Andrew Simon: Computer Science graduate with the Google IT Support Certificate. IT support experience, skills, software projects and playable games.">
+    <meta name="theme-color" content="#0C1036">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230C1036'/><path d='M18 26h64v36H70v10H60v10H40V72H30V62H18z' fill='%23FFD447'/><path d='M30 26v14M40 26v14M50 26v14M60 26v14M70 26v14' stroke='%230C1036' stroke-width='5'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=6">
-    <link rel="stylesheet" href="css/animations.css?v=3">
+    <link rel="stylesheet" href="css/style.css?v=8">
     <!-- 3D viewer: works in Firefox, Chrome, Edge and Safari -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
@@ -22,11 +21,12 @@
     <nav class="navbar" aria-label="Main">
         <a class="nav-brand" href="#top">Andrew Simon</a>
         <ul class="nav-links" id="nav-links">
-            <li><a href="#education">Education</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="#models">3D Work</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#models">3D work</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
         <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light theme">
@@ -37,306 +37,293 @@
         </button>
     </nav>
 
+    <!-- js/cables.js draws the wiring across everything inside .rack -->
+    <div class="rack">
     <header class="hero" id="top">
-        <div class="hero-container">
-            <canvas id="hero-bg" aria-hidden="true"></canvas>
-
-            <div class="hero-content">
-                <p class="eyebrow animate-slide-up">Computer Science Graduate | Software, Data &amp; IT Support</p>
-                <!-- Letters are filled in by js/secrets.js; the plain name stays for screen readers and no-JS -->
-                <h1 id="hero-name" class="animate-slide-up delay-1">Andrew Simon</h1>
-                <p class="subtitle animate-slide-up delay-2">IT specialist with an Honours degree in Computer Science. I’ve been using computers since I was 3, and I enjoy building tidy software, dependable systems, and the occasional 3D model.</p>
-                <div class="cta-container animate-slide-up delay-3">
-                    <a href="https://www.linkedin.com/in/andrew-simon-492390265" class="btn btn-primary" target="_blank" rel="noopener">
-                        <i class="fab fa-linkedin" aria-hidden="true"></i> Hire Me
-                    </a>
-                    <a href="assets/resume.pdf?v=6" class="btn btn-ghost" target="_blank" rel="noopener">
-                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV
-                    </a>
-                </div>
-                <!-- One star per beaten secret game (filled in by js/secrets.js) -->
-                <ul class="star-row" id="star-row" aria-label="Stars earned from the hidden games" hidden></ul>
+        <div class="hero-inner">
+            <h1>Andrew<br>Simon</h1>
+            <p class="hero-role">I fix computers, help the people who use them, and build games after hours.</p>
+            <p class="hero-sub">Computer Science graduate with the Google IT Support Certificate, looking for a help desk or IT support role.</p>
+            <div class="cta-container">
+                <a href="assets/resume.pdf?v=7" class="btn btn-primary" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download resume</a>
+                <a href="https://www.linkedin.com/in/andrew-simon-492390265" class="btn" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
             </div>
+
+            <!-- One port per section. The order and colours match the sections below. -->
+            <nav class="patch-panel" aria-label="Sections">
+                <p class="panel-hint" id="panel-hint" hidden>Pick a port, or drag the loose cable into one.</p>
+                <ul class="ports">
+                <li><a class="port" href="#experience"><span class="jack" aria-hidden="true"></span><span class="port-label">Experience</span></a></li>
+                <li><a class="port" href="#skills"><span class="jack" aria-hidden="true"></span><span class="port-label">Skills</span></a></li>
+                <li><a class="port" href="#education"><span class="jack" aria-hidden="true"></span><span class="port-label">Education</span></a></li>
+                <li><a class="port" href="#projects"><span class="jack" aria-hidden="true"></span><span class="port-label">Projects</span></a></li>
+                <li><a class="port" href="#games"><span class="jack" aria-hidden="true"></span><span class="port-label">Games</span></a></li>
+                <li><a class="port" href="#models"><span class="jack" aria-hidden="true"></span><span class="port-label">3D work</span></a></li>
+                <li><a class="port" href="#contact"><span class="jack" aria-hidden="true"></span><span class="port-label">Contact</span></a></li>
+                </ul>
+            </nav>
         </div>
+        <canvas id="loose-cable" aria-hidden="true" hidden></canvas>
+        <div class="plug-handle" id="plug-handle" hidden></div>
     </header>
 
     <main id="main">
-        <!-- Education Section -->
-        <section id="education" class="section">
-            <div class="section-head reveal">
-                <h2 class="section-title">Education</h2>
-            </div>
-            <div class="timeline">
-                <article class="timeline-item reveal">
-                    <h3>University of Windsor</h3>
-                    <p class="date">Oct 2020 – Oct 2024</p>
-                    <p class="description">
-                        I earned an Honours Bachelor of Computer Science in Applied Computing, focusing on software development,
-                        networking, and systems design. Key coursework includes advanced algorithms, distributed
-                        systems, and machine learning fundamentals.
-                    </p>
-                    <p class="description" style="margin-top:1rem">
-                        I also volunteered with the <a href="https://www.uwsa.ca/walksafe" target="_blank" rel="noopener">WalkSafe</a> program, providing evening safety escorts for students.
-                    </p>
-                </article>
-                <article class="timeline-item reveal">
-                    <h3>Google IT Support Certificate</h3>
-                    <p class="date">Completed May 2022 · <a href="assets/GoogleCertificate.pdf" target="_blank" rel="noopener">View certificate</a></p>
-                    <p class="description">
-                        A professional certificate covering troubleshooting, networking, operating systems,
-                        Linux and the command line, system administration, and IT security, with hands-on labs.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="section alt">
-            <div class="section-head reveal">
+        <section id="experience" class="section">
+            <div class="section-head">
+                <a class="to-top" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
                 <h2 class="section-title">Experience</h2>
             </div>
-            <div class="timeline">
-                <article class="timeline-item reveal">
-                    <h3>Pharmacy Assistant</h3>
-                    <p class="date">Oct 2025 – Nov 2026 · Leamington Wellness Pharmacy</p>
-                    <p class="description">
-                        I entered and verified prescription and patient data, processed electronic insurance claims,
-                        and managed medication inventory. Every record had to be exactly right, and I handled
-                        confidential health information every day. I also kept the pharmacy's printers, fax machines,
-                        and Windows computers working.
-                    </p>
+            <div class="jobs">
+                <article class="job">
+                    <p class="job-when">Oct 2025 – Nov 2026</p>
+                    <div>
+                        <h3>Pharmacy Assistant</h3>
+                        <p class="job-where">Leamington Wellness Pharmacy</p>
+                        <p class="description">
+                            I kept the pharmacy's Windows computers, printers and fax machines working so the team could
+                            keep serving patients. I also entered and verified prescription and patient data, processed
+                            electronic insurance claims, managed medication inventory, and handled confidential health
+                            records every day.
+                        </p>
+                    </div>
                 </article>
-                <article class="timeline-item reveal">
-                    <h3>AI Writing Evaluator</h3>
-                    <p class="date">May 2024 – Jul 2024 · Outlier</p>
-                    <p class="description">
-                        I evaluated AI-generated writing for accuracy and clarity against detailed quality guidelines,
-                        and wrote structured feedback used to improve the model's output.
-                    </p>
+                <article class="job">
+                    <p class="job-when">May 2024 – Jul 2024</p>
+                    <div>
+                        <h3>AI Writing Evaluator</h3>
+                        <p class="job-where">Outlier</p>
+                        <p class="description">
+                            I evaluated AI-generated writing for accuracy and clarity against detailed quality guidelines,
+                            and wrote structured feedback used to improve the model's output.
+                        </p>
+                    </div>
                 </article>
-                <article class="timeline-item reveal">
-                    <h3>IT Support Co-op</h3>
-                    <p class="date">Jan 2020 – Apr 2020 · SX Communications</p>
-                    <p class="description">
-                        I maintained the company's computer systems, including a server and several workstations.
-                        I helped assemble a computer, installed and configured Windows on many new machines, tested
-                        each setup, and fixed hardware and software issues. The placement ended early due to the COVID-19 shutdown.
-                    </p>
+                <article class="job">
+                    <p class="job-when">Jan 2020 – Apr 2020</p>
+                    <div>
+                        <h3>IT Support Co-op</h3>
+                        <p class="job-where">SX Communications</p>
+                        <p class="description">
+                            I maintained the company's computer systems, including a server and several workstations.
+                            I helped assemble a computer, installed and configured Windows on many new machines, tested
+                            each setup, and fixed hardware and software issues. The placement ended early due to the
+                            COVID-19 shutdown.
+                        </p>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <!-- Skills Section -->
         <section id="skills" class="section">
-            <div class="section-head reveal">
-                <h2 class="section-title">Technical Toolkit</h2>
+            <div class="section-head">
+                <a class="to-top" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+                <h2 class="section-title">Skills</h2>
             </div>
-            <ul class="skills-container reveal" id="skills-list">
-                <li class="skill-chip"><i class="fab fa-python" aria-hidden="true"></i> Python</li>
-                <li class="skill-chip"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</li>
-                <li class="skill-chip"><i class="fab fa-html5" aria-hidden="true"></i> HTML</li>
-                <li class="skill-chip"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS</li>
-                <li class="skill-chip"><i class="fas fa-hashtag" aria-hidden="true"></i> C#</li>
-                <li class="skill-chip"><i class="fas fa-code" aria-hidden="true"></i> C++</li>
-                <li class="skill-chip"><i class="fab fa-java" aria-hidden="true"></i> Java</li>
-                <li class="skill-chip"><i class="fas fa-database" aria-hidden="true"></i> SQL</li>
-                <li class="skill-chip"><i class="fas fa-chart-column" aria-hidden="true"></i> Power BI</li>
-                <li class="skill-chip"><i class="fas fa-network-wired" aria-hidden="true"></i> Networking</li>
-                <li class="skill-chip"><i class="fab fa-linux" aria-hidden="true"></i> Linux / CLI</li>
-                <li class="skill-chip"><i class="fab fa-git-alt" aria-hidden="true"></i> Git</li>
-                <li class="skill-chip"><i class="fab fa-microsoft" aria-hidden="true"></i> Azure DevOps</li>
-                <li class="skill-chip"><i class="fab fa-unity" aria-hidden="true"></i> Unity</li>
-                <li class="skill-chip"><i class="fas fa-cube" aria-hidden="true"></i> Blender</li>
-            </ul>
+            <dl class="skill-rows">
+                <div class="skill-row">
+                    <dt>IT support</dt>
+                    <dd><ul class="tape"><li>Windows setup and configuration</li><li>Hardware troubleshooting</li><li>Software troubleshooting</li><li>Printers and fax machines</li><li>Helping non-technical users</li></ul></dd>
+                </div>
+                <div class="skill-row">
+                    <dt>Systems and networks</dt>
+                    <dd><ul class="tape"><li>Networking fundamentals</li><li>Linux</li><li>Command line</li><li>TCP sockets</li><li>Client-server systems</li><li>System security</li></ul></dd>
+                </div>
+                <div class="skill-row">
+                    <dt>Programming</dt>
+                    <dd><ul class="tape"><li>Python</li><li>JavaScript</li><li>C#</li><li>C++</li><li>Java</li><li>HTML</li><li>CSS</li></ul></dd>
+                </div>
+                <div class="skill-row">
+                    <dt>Data</dt>
+                    <dd><ul class="tape"><li>SQL Server</li><li>MySQL</li><li>Power BI</li><li>REST APIs</li><li>JSON</li></ul></dd>
+                </div>
+                <div class="skill-row">
+                    <dt>Game development</dt>
+                    <dd><ul class="tape"><li>Unity</li><li>Godot</li><li>Three.js</li><li>HTML5 Canvas</li><li>Online multiplayer</li><li>Blender</li></ul></dd>
+                </div>
+                <div class="skill-row">
+                    <dt>Tools</dt>
+                    <dd><ul class="tape"><li>Git and GitHub</li><li>Azure DevOps</li><li>Visual Studio</li><li>CMake</li><li>Android Studio</li></ul></dd>
+                </div>
+            </dl>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="section alt">
-            <div class="section-head reveal">
+        <section id="education" class="section">
+            <div class="section-head">
+                <a class="to-top" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+                <h2 class="section-title">Education</h2>
+            </div>
+            <div class="two-up">
+                <article class="card">
+                    <h3>Google IT Support Certificate</h3>
+                    <p class="date">Completed May 2022</p>
+                    <p class="description">
+                        Covers troubleshooting, networking, operating systems, Linux and the command line,
+                        system administration, and IT security, with hands-on labs.
+                        <a href="assets/GoogleCertificate.pdf" target="_blank" rel="noopener">View the certificate</a>
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Honours Bachelor of Computer Science</h3>
+                    <p class="date">University of Windsor, Oct 2020 – Oct 2024</p>
+                    <p class="description">
+                        Applied Computing, focused on software development, networking, and systems design.
+                        I also volunteered with the <a href="https://www.uwsa.ca/walksafe" target="_blank" rel="noopener">WalkSafe</a>
+                        program, walking students home safely in the evenings.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="section-head">
+                <a class="to-top" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
                 <h2 class="section-title">Projects</h2>
-                <p class="section-lede">Things I've built, from networked software to dashboards. You can try some of them right here in the browser.</p>
             </div>
-            <div class="projects-grid">
-                <article class="card project-card reveal">
-                    <div class="project-banner" aria-hidden="true"></div>
-                    <div class="project-body">
-                        <h3>Tidewall</h3>
-                        <p class="description">A wall-defence game in the style of <em>The Last Stand</em>. Hold a sea wall for twenty nights. Enemies come out of the surf wet, which changes how fire, frost and shock affect them, so your loadout decides where on the beach you're strongest.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>JavaScript</li>
-                            <li>Canvas</li>
-                            <li>Web Audio</li>
-                            <li>Game design</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="Tidewall.html" class="btn btn-primary btn-small"><i class="fas fa-play" aria-hidden="true"></i> Play Tidewall</a>
-                        </div>
+            <div class="projects">
+                <article class="card project lead">
+                    <h3>Student Sync</h3>
+                    <p class="built-with">C++, TCP sockets, Win32, FFmpeg, CMake</p>
+                    <p class="description">A client-server Windows app that lets educators watch live streams of their students' screens. It was my final-year university project, built with a partner. I wrote the TCP client-server messaging, multi-monitor screen capture, parts of the GUI, and the FFmpeg setup for H.264 video.</p>
+                    <div class="project-actions">
+                        <a href="https://github.com/kilbouri/student-sync" class="btn btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> View the code</a>
                     </div>
                 </article>
-            </div>
-            <div class="projects-grid compact">
-                <article class="card project-card reveal">
-                    <div class="project-body">
-                        <h3>Student Sync</h3>
-                        <p class="description">A client-server Windows app that lets educators watch live streams of their students' screens. It was my final-year university project, built with a partner. I wrote the TCP client-server messaging, multi-monitor screen capture, parts of the GUI, and the FFmpeg setup for H.264 video.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>C++</li>
-                            <li>TCP sockets</li>
-                            <li>Win32</li>
-                            <li>FFmpeg</li>
-                            <li>CMake</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/kilbouri/student-sync" class="btn btn-ghost btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> View code</a>
-                        </div>
+                <article class="card project">
+                    <h3>Sales Dashboard</h3>
+                    <p class="built-with">Power BI, Excel, data modelling</p>
+                    <p class="description">An interactive Power BI report built on Microsoft's Financial Sample data. It shows profit by month, profit by country on a map, and sales versus profit by segment, with a date table and a year/month slicer.</p>
+                    <div class="project-actions">
+                        <a href="assets/powerbi/sales-dashboard.pbix" class="btn btn-small" download><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Report (.pbix)</a>
+                        <a href="assets/powerbi/financial-sample.xlsx" class="btn btn-small" download><i class="fas fa-table" aria-hidden="true"></i> Data (.xlsx)</a>
                     </div>
                 </article>
-                <article class="card project-card reveal">
-                    <div class="project-body">
-                        <h3>Sales Dashboard</h3>
-                        <p class="description">An interactive Power BI report built on Microsoft's Financial Sample data. It shows profit by month, profit by country on a map, and sales versus profit by segment, with a date table and a year/month slicer.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>Power BI</li>
-                            <li>Data modelling</li>
-                            <li>Excel</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="assets/powerbi/sales-dashboard.pbix" class="btn btn-ghost btn-small" download><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Report (.pbix)</a>
-                            <a href="assets/powerbi/financial-sample.xlsx" class="btn btn-ghost btn-small" download><i class="fas fa-table" aria-hidden="true"></i> Data (.xlsx)</a>
-                        </div>
-                    </div>
+                <article class="card project">
+                    <h3>Bookstore Database</h3>
+                    <p class="built-with">C#, WPF, SQL Server, Azure DevOps</p>
+                    <p class="description">A bookstore ordering app built by an eight-person Agile team. I built account creation with input validation, an employee-account feature with password rules, and the View Orders screen that loads orders from SQL Server. I also fixed the database connection settings, tested the app, and gave the final presentation.</p>
                 </article>
-                <article class="card project-card reveal">
-                    <div class="project-body">
-                        <h3>Bookstore Database</h3>
-                        <p class="description">A bookstore ordering app backed by a SQL Server database, built by an eight-person Agile team in Azure DevOps. I built account creation with input validation, an employee-account feature with password rules, and the View Orders screen that loads orders from SQL Server. I also fixed the database connection settings, tested the app, and gave the final presentation.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>C#</li>
-                            <li>WPF</li>
-                            <li>SQL Server</li>
-                            <li>Azure DevOps</li>
-                        </ul>
-                    </div>
+                <article class="card project">
+                    <h3>Mental Health Database</h3>
+                    <p class="built-with">SQLite, SQL, Python</p>
+                    <p class="description">A relational database of mental health conditions, treatment approaches and country-level data. I designed the four linked tables with primary and foreign keys, and wrote multi-table JOIN queries and a Python data-entry script. A teammate built a Flask web app on top of it.</p>
                 </article>
-                <article class="card project-card reveal">
-                    <div class="project-body">
-                        <h3>Mental Health Database</h3>
-                        <p class="description">A relational database of mental health conditions, treatment approaches and country-level data. I designed the four linked tables with primary and foreign keys, and wrote multi-table JOIN queries and a Python data-entry script. A teammate built a Flask web app on top of it.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>SQLite</li>
-                            <li>SQL</li>
-                            <li>Python</li>
-                            <li>Database design</li>
-                        </ul>
-                    </div>
-                </article>
-                <article class="card project-card reveal">
-                    <div class="project-body">
-                        <h3>TideWall 3D</h3>
-                        <p class="description">The 3D follow-up to Tidewall: a co-op roguelike for up to four players, in split screen or online through its own host/client networking layer. It has a save system, automated tests, and a Python script that generates every model in Blender.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>C#</li>
-                            <li>Unity 6</li>
-                            <li>Networking</li>
-                            <li>Python</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/CheeseyDanish/TideWall-3D" class="btn btn-ghost btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> View code</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="card project-card reveal">
-                    <div class="project-body">
-                        <h3>CyberChess 2077</h3>
-                        <p class="description">A turn-based tactics game made by a team of five for a university course. I co-created the tile map and the Dijkstra pathfinding that moves units across terrain, built the character description screen, composed the music, and modelled some of the 3D assets.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>C#</li>
-                            <li>Unity</li>
-                            <li>Pathfinding</li>
-                            <li>Music</li>
-                            <li>Blender</li>
-                        </ul>
-                    </div>
-                </article>
-                <article class="card project-card reveal">
-                    <div class="project-body">
-                        <h3>Android Publishing App</h3>
-                        <p class="description">A course project built by a team of three. I set up the Android project, login screen and navigation, and prepared the WordPress REST API route for publishing posts from the app.</p>
-                        <ul class="project-tags" aria-label="Built with">
-                            <li>Java</li>
-                            <li>Android</li>
-                            <li>REST API</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/CheeseyDanish/Comp_4200_Project" class="btn btn-ghost btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> View code</a>
-                        </div>
+                <article class="card project">
+                    <h3>Android Publishing App</h3>
+                    <p class="built-with">Java, Android, REST API</p>
+                    <p class="description">A course project built by a team of three. I set up the Android project, login screen and navigation, and prepared the WordPress REST API route for publishing posts from the app.</p>
+                    <div class="project-actions">
+                        <a href="https://github.com/CheeseyDanish/Comp_4200_Project" class="btn btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> View the code</a>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- 3D Models Section (cards are built from the list in js/models.js) -->
+        <section id="games" class="section">
+            <div class="section-head">
+                <a class="to-top" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+                <h2 class="section-title">Games</h2>
+                <p class="section-lede">The first four run right in your browser, with nothing to install.</p>
+            </div>
+            <div class="game-wall">
+                <article class="game">
+                    <a class="screen" href="handmade-world/" tabindex="-1" aria-hidden="true"><img src="assets/games/handmade-world.webp" width="1120" height="630" loading="lazy" alt=""></a>
+                    <h3>Handmade World</h3>
+                    <p class="built-with">TypeScript, Three.js</p>
+                    <p class="description">A god game where you are a giant hand. Everything you drop on the island is a real substance that reacts with the others, and your villagers learn to make whatever they see happen. There are 44 reactions to find.</p>
+                    <div class="project-actions">
+                        <a href="handmade-world/" class="btn btn-primary btn-small"><i class="fas fa-play" aria-hidden="true"></i> Play Handmade World</a>
+                    </div>
+                </article>
+                <article class="game">
+                    <a class="screen" href="dont-dig-there/" tabindex="-1" aria-hidden="true"><img src="assets/games/dont-dig-there.webp" width="1120" height="630" loading="lazy" alt=""></a>
+                    <h3>Don’t Dig There!</h3>
+                    <p class="built-with">TypeScript, Three.js</p>
+                    <p class="description">The dwarfs dig by themselves, they never look first, and stopping them is your job. It has eight story mines, an arcade mode and a siege mode, and it’s inspired by the 2011 game <em>Dwarfs!?</em></p>
+                    <div class="project-actions">
+                        <a href="dont-dig-there/" class="btn btn-primary btn-small"><i class="fas fa-play" aria-hidden="true"></i> Play Don’t Dig There!</a>
+                    </div>
+                </article>
+                <article class="game">
+                    <a class="screen" href="Tidewall.html" tabindex="-1" aria-hidden="true"><img src="assets/games/tidewall.webp" width="1120" height="630" loading="lazy" alt=""></a>
+                    <h3>Tidewall</h3>
+                    <p class="built-with">JavaScript, Canvas, Web Audio</p>
+                    <p class="description">Hold a sea wall for twenty nights. Enemies come out of the surf wet, which changes how fire, frost and shock affect them, so where you kill them matters. All the art and sound is made in code.</p>
+                    <div class="project-actions">
+                        <a href="Tidewall.html" class="btn btn-primary btn-small"><i class="fas fa-play" aria-hidden="true"></i> Play Tidewall</a>
+                    </div>
+                </article>
+                <article class="game">
+                    <a class="screen" href="https://cheeseydanish.github.io/Battlegroundle/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/games/battlegroundle.webp" width="1120" height="630" loading="lazy" alt=""></a>
+                    <h3>Battlegroundle</h3>
+                    <p class="built-with">JavaScript, GitHub Actions</p>
+                    <p class="description">Five daily guessing games for Hearthstone Battlegrounds players, plus a prep page for Duos. The card data updates itself every day. It’s a fan project, not affiliated with Blizzard.</p>
+                    <div class="project-actions">
+                        <a href="https://cheeseydanish.github.io/Battlegroundle/" class="btn btn-primary btn-small" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Play Battlegroundle</a>
+                        <a href="https://github.com/CheeseyDanish/Battlegroundle" class="btn btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                    </div>
+                </article>
+                <article class="game">
+                    <a class="screen" href="https://github.com/CheeseyDanish/TideWall-3D" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/games/tidewall-3d.webp" width="1120" height="630" loading="lazy" alt=""></a>
+                    <h3>TideWall 3D</h3>
+                    <p class="built-with">C#, Unity 6, Python, Blender</p>
+                    <p class="description">The 3D follow-up to Tidewall: a co-op roguelike for up to four players, in split screen or online. The host runs the game and each player’s machine predicts movement to hide lag. It also has saves and over 100 automated tests.</p>
+                    <div class="project-actions">
+                        <a href="https://github.com/CheeseyDanish/TideWall-3D" class="btn  btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> View the code</a>
+                    </div>
+                </article>
+                <article class="game">
+                    <a class="screen" href="https://github.com/CheeseyDanish/Godilocks-Lizards" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/games/warm-spot.webp" width="1120" height="630" loading="lazy" alt=""></a>
+                    <h3>Warm Spot</h3>
+                    <p class="built-with">Godot, GDScript, Python</p>
+                    <p class="description">A cozy phone puzzle about giving each critter the heat, light and water it needs. It has 54 levels and an endless mode, and a solver I run in Python confirms every level has exactly one answer.</p>
+                    <div class="project-actions">
+                        <a href="https://github.com/CheeseyDanish/Godilocks-Lizards" class="btn  btn-small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> View the code</a>
+                    </div>
+                </article>
+                <article class="card game-extra">
+                    <h3>CyberChess 2077</h3>
+                    <p class="built-with">C#, Unity, Blender</p>
+                    <p class="description">A turn-based tactics game made by a team of five for a university course. I co-created the tile map and the Dijkstra pathfinding that moves units across terrain, built the character description screen, composed the music, and modelled some of the 3D assets.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Cards are built from the list in js/models.js -->
         <section id="models" class="section">
-            <div class="section-head reveal">
-                <h2 class="section-title">3D Work</h2>
-                <p class="section-lede">Models I've made in Blender, mostly low-poly props for games. Drag to orbit, scroll or pinch to zoom.</p>
+            <div class="section-head">
+                <a class="to-top" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+                <h2 class="section-title">3D work</h2>
+                <p class="section-lede">Models I've made in Blender, mostly low-poly props for games. Drag to turn them, scroll or pinch to zoom.</p>
             </div>
             <div class="models-grid" id="models-grid"></div>
-            <p class="model-hint">Works in Firefox, Chrome, Edge and Safari, with no plugins needed.</p>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section alt">
-            <div class="section-head reveal">
-                <h2 class="section-title">Get in Touch</h2>
+        <section id="contact" class="section">
+            <div class="section-head">
+                <a class="to-top" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Back to top</span></a>
+                <h2 class="section-title">Contact</h2>
             </div>
-            <div class="card contact-card reveal">
-                <h3>Let's connect</h3>
-                <p class="description">
-                    I'm always open to discussing new projects, creative ideas, or opportunities
-                    to be part of your team. Feel free to reach out through any of these channels:
-                </p>
-                <ul class="contact-list">
-                    <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:andrewsimon2918@gmail.com">andrewsimon2918@gmail.com</a></li>
-                    <li><i class="fab fa-linkedin" aria-hidden="true"></i> <a href="https://www.linkedin.com/in/andrew-simon-492390265" target="_blank" rel="noopener">LinkedIn</a></li>
-                    <li><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/CheeseyDanish" target="_blank" rel="noopener">GitHub</a></li>
-                </ul>
+            <a class="contact-mail" href="mailto:andrewsimon2918@gmail.com">andrewsimon2918@gmail.com</a>
+            <p class="description contact-line">Email is the best way to reach me about a job, a project, or a bug in one of the games.</p>
+            <div class="cta-container">
+                <a href="assets/resume.pdf?v=7" class="btn btn-primary" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download resume</a>
+                <a href="https://www.linkedin.com/in/andrew-simon-492390265" class="btn" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                <a href="https://github.com/CheeseyDanish" class="btn" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
             </div>
         </section>
     </main>
+    </div>
 
     <footer class="footer">
-        <p>&copy; <span id="year">2026</span> Andrew Simon. All rights reserved.</p>
+        <p>&copy; <span id="year">2026</span> Andrew Simon</p>
         <div class="social-links">
             <a href="https://github.com/CheeseyDanish" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
             <a href="https://www.linkedin.com/in/andrew-simon-492390265" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
         </div>
-        <p class="secret-hint">Psst… a few small games are tucked away on this page. Start with my name.</p>
-        <div class="arcade-shelf" id="arcade-shelf" hidden>
-            <h2>Games you've found</h2>
-            <p class="star-count" id="star-count"></p>
-            <ul id="arcade-list"></ul>
-        </div>
     </footer>
 
-    <!-- Secret game window -->
-    <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-title">
-        <div class="game-dialog-head">
-            <div>
-                <h2 id="game-title">Game</h2>
-                <p id="game-tagline"></p>
-            </div>
-            <button class="icon-btn" type="button" id="game-close" aria-label="Close game"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-        </div>
-        <div class="game-root" id="game-root"></div>
-    </dialog>
-
-    <script src="js/script.js?v=3"></script>
-    <script src="js/models.js?v=6"></script>
-    <script src="js/rewards.js?v=1"></script>
-    <script src="js/games/simon.js?v=3"></script>
-    <script src="js/games/worm.js?v=3"></script>
-    <script src="js/games/mines.js?v=3"></script>
-    <script src="js/secrets.js?v=3"></script>
+    <script src="js/script.js?v=4"></script>
+    <script src="js/models.js?v=7"></script>
+    <script src="js/cables.js?v=2"></script>
 </body>
 </html>
