@@ -1,156 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Battlegrounds Duos Prep</title>
-    <meta name="description" content="Hearthstone Battlegrounds Season 15 Duos prep: pick the lobby's tribes to rank heroes and comps, filter cards by keyword and plan a warband.">
-    <meta name="theme-color" content="#1D1814">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="bg.css?v=8">
+<meta charset="utf-8">
+<title>Duos Prep has moved</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The prep page is now part of Battlegroundle (CheeseyDanish/Battlegroundle, prep/). This page keeps old links working. -->
+<meta http-equiv="refresh" content="0; url=https://cheeseydanish.github.io/Battlegroundle/prep/">
+<link rel="canonical" href="https://cheeseydanish.github.io/Battlegroundle/prep/">
+<style>body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #160a24; color: #fff8e4; font: 18px/1.5 system-ui, sans-serif; } a { color: #ffd25e; }</style>
+<script>location.replace('https://cheeseydanish.github.io/Battlegroundle/prep/');</script>
 </head>
-
-<body class="dark-mode">
-    <script>
-        // Open in the theme chosen on the main site
-        try { if (localStorage.getItem('darkMode') === 'false') document.body.classList.remove('dark-mode'); } catch (e) {}
-    </script>
-
-    <header class="top">
-        <div class="top-row">
-            <a class="back" href="../index.html">&larr; Andrew Simon</a>
-            <a class="back" href="https://cheeseydanish.github.io/Battlegroundle/">Play Battlegroundle</a>
-            <button id="theme" class="ghost" type="button" aria-label="Switch theme">Theme</button>
-        </div>
-        <h1>Battlegrounds Duos Prep</h1>
-        <p class="lede">Season 15. Tap the tribes in your lobby and the heroes and comps re-rank for it. Click any card to see it big with its related cards; use "+ Add" or right-click to put a minion in your practice warband.</p>
-    </header>
-
-    <main>
-        <section class="panel" aria-labelledby="lobby-h">
-            <div class="panel-head">
-                <h2 id="lobby-h">Lobby tribes</h2>
-                <button id="reset" class="ghost" type="button">Clear</button>
-            </div>
-            <p class="hint">Each tap cycles: <span class="tag in">In lobby</span> → <span class="tag out">Not in lobby</span> → unknown. A lobby has 5 tribes; once you mark 5 in, the rest count as out.</p>
-            <div id="tribes" class="tribes" role="group" aria-label="Lobby tribes"></div>
-            <p id="lobby-summary" class="summary" aria-live="polite"></p>
-        </section>
-
-        <nav class="tabs" role="tablist" aria-label="Views">
-            <button role="tab" id="tab-heroes" aria-controls="view-heroes" aria-selected="true">Heroes</button>
-            <button role="tab" id="tab-comps" aria-controls="view-comps" aria-selected="false">Comps</button>
-            <button role="tab" id="tab-cards" aria-controls="view-cards" aria-selected="false">Cards</button>
-            <button role="tab" id="tab-keywords" aria-controls="view-keywords" aria-selected="false">Keywords</button>
-        </nav>
-
-        <!-- Heroes -->
-        <section id="view-heroes" role="tabpanel" aria-labelledby="tab-heroes" class="view">
-            <div class="controls">
-                <input id="hero-q" type="search" placeholder="Find a hero" aria-label="Find a hero">
-                <label class="field">Carry? <select id="hero-carry"><option value="">Any</option><option>Yes</option><option>Maybe</option><option>No</option></select></label>
-                <label class="field">Insta pick? <select id="hero-insta"><option value="">Any</option><option>Yes</option><option>Maybe</option><option>No</option></select></label>
-                <label class="field">Best tribes include <select id="hero-tribe"><option value="">Any</option></select></label>
-                <label class="check"><input id="hero-pool" type="checkbox" checked> Only heroes in the current pool</label>
-            </div>
-            <p class="hint" id="hero-note"></p>
-            <div class="table-wrap">
-                <table class="heroes">
-                    <thead>
-                        <tr>
-                            <th scope="col"><span class="sr">Portrait</span></th>
-                            <th scope="col"><button data-sort="n">Hero</button></th>
-                            <th scope="col"><button data-sort="lobby">Lobby avg</button></th>
-                            <th scope="col"><button data-sort="avg">Avg place</button></th>
-                            <th scope="col"><button data-sort="top2">Top 2 %</button></th>
-                            <th scope="col"><button data-sort="p1">1st %</button></th>
-                            <th scope="col"><button data-sort="best">Best tribes</button></th>
-                            <th scope="col"><button data-sort="carry">Carry?</button></th>
-                            <th scope="col"><button data-sort="insta">Insta pick?</button></th>
-                            <th scope="col"><button data-sort="games">Games</button></th>
-                        </tr>
-                    </thead>
-                    <tbody id="hero-body"></tbody>
-                </table>
-            </div>
-            <p class="hint">Duos places teams 1st–4th, so lower placement is better and Top 2 % is the win-rate to watch. Click a column name to sort; click again to flip it.</p>
-        </section>
-
-        <!-- Comps -->
-        <section id="view-comps" role="tabpanel" aria-labelledby="tab-comps" class="view" hidden>
-            <p class="hint">Comps for the tribes you can play in this lobby, strongest first. Click a unit to see it big, "+ Add" to put it in your warband, or load the whole comp.</p>
-            <div id="comp-list" class="comps"></div>
-        </section>
-
-        <!-- Cards by list -->
-        <section id="view-cards" role="tabpanel" aria-labelledby="tab-cards" class="view" hidden>
-            <div id="groups" class="chips" role="group" aria-label="Card list"></div>
-            <div class="controls">
-                <input id="card-q" type="search" placeholder="Search names and text" aria-label="Search cards">
-                <div id="card-tiers" class="chips tight" role="group" aria-label="Tier"></div>
-            </div>
-            <div class="table-wrap">
-                <table class="cards">
-                    <thead id="card-head"></thead>
-                    <tbody id="card-body"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Keyword search across every card -->
-        <section id="view-keywords" role="tabpanel" aria-labelledby="tab-keywords" class="view" hidden>
-            <p class="hint">Pick keywords to find every card with them, across all tribes, spells and Timewarped cards. The number on each keyword is how many cards match if you add it.</p>
-            <div id="kw-chips" class="chips" role="group" aria-label="Keywords"></div>
-            <div class="controls">
-                <div class="seg" role="group" aria-label="Match">
-                    <button type="button" id="kw-all" aria-pressed="true">Match all</button>
-                    <button type="button" id="kw-any" aria-pressed="false">Match any</button>
-                </div>
-                <label class="field">Type <select id="kw-kind"><option value="">All</option><option>Minion</option><option>Spell</option><option>Timewarped</option></select></label>
-                <label class="field">Tribe <select id="kw-tribe"><option value="">Any</option></select></label>
-                <label class="field">Tier <select id="kw-tier"><option value="">Any</option></select></label>
-                <label class="check"><input id="kw-lobby" type="checkbox"> Only tribes that can be in this lobby</label>
-                <input id="kw-q" type="search" placeholder="Also search text" aria-label="Search card text">
-                <button id="kw-clear" class="ghost" type="button">Clear keywords</button>
-            </div>
-            <p id="kw-count" class="summary" aria-live="polite"></p>
-            <div class="table-wrap">
-                <table class="cards">
-                    <thead id="kw-head"></thead>
-                    <tbody id="kw-body"></tbody>
-                </table>
-            </div>
-        </section>
-    </main>
-
-    <footer class="foot">
-        <p id="credits"></p>
-    </footer>
-
-    <aside id="warband" class="warband" aria-labelledby="wb-title">
-        <div class="wb-head">
-            <h2 id="wb-title">Warband <span id="wb-count" class="dim"></span></h2>
-            <span id="wb-tribes" class="dim wb-tribes"></span>
-            <span id="wb-msg" class="wb-msg" role="status"></span>
-            <button id="wb-clear" class="ghost" type="button">Clear</button>
-            <button id="wb-toggle" class="ghost" type="button" aria-expanded="true" aria-controls="wb-slots">Hide</button>
-        </div>
-        <ol id="wb-slots" class="wb-slots"></ol>
-    </aside>
-
-    <div id="peek" class="peek" hidden><img class="peek-main" alt=""><div id="peek-rel" class="peek-rel" hidden></div></div>
-
-    <dialog id="detail" class="detail" aria-labelledby="dt-name">
-        <div class="dt-bar">
-            <button id="dt-back" class="ghost" type="button" hidden>&larr; Back</button>
-            <button id="dt-close" class="ghost" type="button" aria-label="Close">✕ Close</button>
-        </div>
-        <div id="dt-body"></div>
-    </dialog>
-
-    <script src="data.js?v=4"></script>
-    <script src="app.js?v=10"></script>
+<body>
+<p>Duos Prep has moved to <a href="https://cheeseydanish.github.io/Battlegroundle/prep/">the Battlegroundle site</a>.</p>
 </body>
 </html>

@@ -11,7 +11,8 @@ It's plain HTML, CSS and JavaScript, with no framework, build step or package ma
 | `index.html` | The portfolio: hero, Education, Experience, Technical Toolkit, **Projects**, **3D Work** (interactive model viewer), Contact |
 | `Tidewall.html` | **Tidewall**, a wall-defense game I built, embedded from `tidewall/` |
 | `Game.html` | **Brick Breaker**, unlocked by a hidden puzzle on the front page |
-| `bg/dle/` | Forwards to **[Battlegroundle](https://cheeseydanish.github.io/Battlegroundle/)**, five daily Hearthstone Battlegrounds games, which now has its own repo. Linked from the Battlegrounds prep page (`bg/`) |
+| `bg/dle/` | Forwards to **[Battlegroundle](https://cheeseydanish.github.io/Battlegroundle/)**, five daily Hearthstone Battlegrounds games, which now has its own repo |
+| `bg/` | Forwards to **[Duos Prep](https://cheeseydanish.github.io/Battlegroundle/prep/)**, the Battlegrounds prep page, which is now part of Battlegroundle |
 | *(dialog on index)* | Three more hidden mini games: **Simon Says**, **Worm** and **Mines** |
 
 **Features**
